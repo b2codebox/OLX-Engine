@@ -1,0 +1,10 @@
+{
+  "name": "olx-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor de căutare peste anunțurile OLX din Timișoara și județul Timiș.",
+  "engines": {
+    "node": ">=20"
+  }
+}
