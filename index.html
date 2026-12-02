@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OLX Engine — Timișoara și Timiș</title>
+    <meta
+      name="description"
+      content="Caută în anunțurile OLX din Timișoara și județul Timiș, pe categorii, cu filtre de preț."
+    />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="wrap head-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">▮▮</span>
+          <span class="brand-name">OLX Engine</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1>
+              Ce se vinde
+              <span class="hero-em">în Timiș</span>
+            </h1>
+            <p class="lede">
+              Un motor de căutare peste anunțurile OLX din Timișoara și județul Timiș.
+              Scrie ce cauți, iar rezultatele vin direct de pe olx.ro.
+            </p>
+
+            <form class="search" id="search" role="search">
+              <label class="field">
+                <span class="field-label">Ce cauți</span>
+                <input
+                  id="q"
+                  name="q"
+                  type="search"
+                  placeholder="iphone, laptop, placa video…"
+                  autocomplete="off"
+                />
+              </label>
+
+              <fieldset class="field scope">
+                <legend class="field-label">Unde</legend>
+                <label class="seg">
+                  <input type="radio" name="where" value="city" checked />
+                  <span>Timișoara</span>
+                </label>
+                <label class="seg">
+                  <input type="radio" name="where" value="timis" />
+                  <span>Tot județul</span>
+                </label>
+              </fieldset>
+
+              <button class="go" type="submit">Caută</button>
+            </form>
+
+            <div class="chips" id="chips" aria-label="Căutări populare"></div>
+          </div>
+
+          <aside class="hero-panel" aria-labelledby="panel-title">
+            <h2 class="panel-title" id="panel-title">Rezultate</h2>
+            <div class="big" id="bigCount">—</div>
+            <p class="big-unit" id="bigUnit">anunțuri</p>
+            <p class="panel-note" id="panelNote">Preț median —.</p>
+            <dl class="panel-stats">
+              <div>
+                <dt>Sub 300</dt>
+                <dd id="statLow">—</dd>
+              </div>
+              <div>
+                <dt id="statCitiesLabel">Localități</dt>
+                <dd id="statCities">—</dd>
+              </div>
+              <div>
+                <dt>Firme</dt>
+                <dd id="statBiz">—</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="body wrap">
+        <aside class="filters" aria-label="Filtre">
+          <div class="filter-block">
+            <h2 class="filter-title">Categorie</h2>
+            <ul class="cat-list" id="catList"></ul>
+          </div>
+
+          <div class="filter-block">
+            <h2 class="filter-title">Preț</h2>
+            <ul class="band-list" id="bandList"></ul>
+            <div class="price-row">
+              <label>
+                <span>de la</span>
+                <input id="min" type="number" inputmode="numeric" min="0" placeholder="0" />
+              </label>
+              <label>
+                <span>până la</span>
+                <input id="max" type="number" inputmode="numeric" min="0" placeholder="—" />
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h2 class="filter-title">Stare</h2>
+            <ul class="fac-list" id="stateList"></ul>
+          </div>
+
+          <div class="filter-block" id="regionBlock">
+            <h2 class="filter-title">Localitate</h2>
+            <ul class="fac-list" id="regionList"></ul>
+          </div>
+
+          <label class="check">
+            <input id="business" type="checkbox" />
+            <span>Doar firme</span>
+          </label>
+
+          <button class="reset" id="reset" type="button">Resetează</button>
+        </aside>
+
+        <div class="results-col">
+          <div class="results-head" id="results">
+            <h2 id="resultsTitle">Anunțuri</h2>
+            <div class="results-tools">
+              <label class="mini">
+                <span>Sortează</span>
+                <select id="sort">
+                  <option value="relevance">relevanță</option>
+                  <option value="price_asc">preț crescător</option>
+                  <option value="price_desc">preț descrescător</option>
+                  <option value="newest">cele mai noi</option>
+                  <option value="oldest">cele mai vechi</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="active" id="active" hidden></div>
+
+          <div class="grid" id="grid"></div>
+
+          <div class="empty" id="empty" hidden>
+            <p class="empty-title">Nimic aici.</p>
+            <p id="emptyBody">Încearcă alt termen sau șterge filtrele.</p>
+          </div>
+
+          <nav class="pager" id="pager" aria-label="Pagini"></nav>
+        </div>
+      </section>
+    </main>
+
+    <!-- Listing detail: opens when a card is clicked, so the analysis is a
+         deliberate step and the OLX visit is an explicit action. -->
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-backdrop" id="sheetBackdrop"></div>
+      <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="Închide">×</button>
+        <div class="sheet-body" id="sheetBody"></div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div class="wrap foot-row">
+        <p id="footNote">
+          Motor de căutare peste anunțurile publice OLX.ro din Timișoara și județul Timiș.
+        </p>
+        <p class="fine">
+          Căutarea interoghează olx.ro direct. Dacă OLX nu răspunde, se folosește
+          ultimul index salvat, iar pagina spune asta.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

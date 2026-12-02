@@ -1,0 +1,1277 @@
+/* ============================================================
+   OLX Engine — Timiș
+   Cold technical ground, one signal accent, condensed display type.
+   One spacing unit, one radius.
+   ============================================================ */
+
+:root {
+  /* One spacing unit, one radius. Every gap, pad and corner in this file is
+     built from these two values, so nothing drifts out of alignment. */
+  --u: 4px;
+  --radius: 4px;
+  /* Search field, location toggle and button all share this height. */
+  --control: calc(var(--u) * 12);
+
+  --ink: #10161c;
+  --ink-2: #1b232c;
+  --paper: #f2f4f6;
+  --paper-2: #e6eaee;
+  --line: #c8d0d8;
+  --line-soft: #dde3e9;
+  --muted: #5b6673;
+  --signal: #c8531b;
+  --signal-soft: #f4d9c9;
+
+  --font-display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --wrap: 1220px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: calc(var(--u) * 6);
+}
+
+/* ---------- header ---------- */
+
+.head {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.head-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  min-height: calc(var(--u) * 15);
+}
+
+/* The header floats over the page, so anchor targets need to clear it. */
+#results {
+  scroll-margin-top: calc(var(--u) * 15);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 2);
+}
+
+.brand-mark {
+  font-size: 14px;
+  letter-spacing: -2px;
+  color: var(--signal);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Live lookups hit OLX, so the results fade while they are in flight. */
+body.busy .grid {
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 120ms linear;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  background: var(--ink);
+  color: #eef2f5;
+  border-bottom: 1px solid #000;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 0.8fr);
+  gap: calc(var(--u) * 12);
+  padding-block: calc(var(--u) * 12);
+  align-items: start;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(38px, 5.6vw, 66px);
+  line-height: 0.94;
+  margin-bottom: calc(var(--u) * 4);
+  text-wrap: balance;
+}
+
+.hero-em {
+  display: block;
+  color: var(--signal-soft);
+}
+
+.lede {
+  max-width: 44ch;
+  margin-bottom: calc(var(--u) * 7);
+  color: #b9c5d0;
+  font-size: 16px;
+}
+
+/* search */
+
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto auto;
+  gap: calc(var(--u) * 2);
+  align-items: end;
+  margin-bottom: calc(var(--u) * 4);
+}
+
+.field {
+  min-width: 0;
+}
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fa1b1;
+  margin-bottom: calc(var(--u) * 2);
+  padding: 0;
+}
+
+#q {
+  width: 100%;
+  height: var(--control);
+  background: #1b242d;
+  border: 1px solid #33414e;
+  color: #fff;
+  padding: 0 calc(var(--u) * 4);
+  border-radius: var(--radius);
+}
+
+#q::placeholder {
+  color: #6e7f8e;
+}
+
+.scope {
+  height: var(--control);
+  border: 1px solid #33414e;
+  border-radius: var(--radius);
+  padding: var(--u);
+  margin: 0;
+  display: flex;
+  gap: var(--u);
+  background: #1b242d;
+}
+
+.scope .field-label {
+  position: absolute;
+  left: -9999px;
+}
+
+.seg {
+  position: relative;
+  display: flex;
+}
+
+.seg input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.seg span {
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--u) * 4);
+  font-size: 14px;
+  color: #a9b7c4;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.seg input:checked + span {
+  background: var(--signal);
+  color: #fff;
+}
+
+.seg input:focus-visible + span {
+  outline: 2px solid var(--signal-soft);
+  outline-offset: 1px;
+}
+
+.go {
+  height: var(--control);
+  border: 0;
+  background: var(--signal);
+  color: #fff;
+  font-weight: 600;
+  padding: 0 calc(var(--u) * 6);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.go:hover {
+  background: #a8441a;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2);
+}
+
+.chip {
+  font-size: 13px;
+  background: transparent;
+  color: #9fb0be;
+  border: 1px solid #3a4855;
+  border-radius: var(--radius);
+  padding: calc(var(--u) * 2) calc(var(--u) * 3);
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: #fff;
+  border-color: #6c8092;
+}
+
+/* panel */
+
+.hero-panel {
+  background: #161d24;
+  border: 1px solid #2c3945;
+  border-radius: var(--radius);
+  padding: calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 5);
+}
+
+.panel-title {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8fa1b1;
+  font-weight: 600;
+  margin-bottom: calc(var(--u) * 3);
+}
+
+.big {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 0.85;
+  color: #fff;
+}
+
+.big-unit {
+  margin-top: calc(var(--u) * 2);
+  font-size: 12px;
+  color: #8fa1b1;
+  letter-spacing: 0.04em;
+}
+
+.panel-note {
+  margin-top: calc(var(--u) * 2);
+  margin-bottom: calc(var(--u) * 4);
+  font-size: 13px;
+  color: #93a3b1;
+  border-top: 1px solid #2c3945;
+  padding-top: calc(var(--u) * 3);
+}
+
+.panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 3);
+}
+
+.panel-stats dt {
+  font-size: 11px;
+  color: #7e8f9e;
+}
+
+.panel-stats dd {
+  margin-top: calc(var(--u) * 1);
+  font-size: 16px;
+  color: #e8eef3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- body layout ---------- */
+
+.body {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: calc(var(--u) * 10);
+  padding-block: calc(var(--u) * 10) calc(var(--u) * 12);
+  align-items: start;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 6);
+  position: sticky;
+  top: calc(var(--u) * 20);
+}
+
+.filter-block {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: calc(var(--u) * 5);
+}
+
+/* .filter-block sets display:flex, which beats the browser's [hidden] rule. */
+.filter-block[hidden] {
+  display: none;
+}
+
+.filter-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.cat-list,
+.fac-list,
+.band-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.cat-list a,
+.fac-list button,
+.band-list button {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2);
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: calc(var(--u) * 2) calc(var(--u) * 2);
+  font-size: 13.5px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.cat-list a:hover,
+.fac-list button:hover,
+.band-list button:hover {
+  background: var(--paper-2);
+}
+
+.cat-list a[aria-current="page"],
+.fac-list button[aria-pressed="true"],
+.band-list button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.cat-list a[aria-current="page"] .cat-count,
+.fac-list button[aria-pressed="true"] .cat-count,
+.band-list button[aria-pressed="true"] .cat-count {
+  color: #a9b7c4;
+}
+
+.cat-count {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-list .child a {
+  padding-left: calc(var(--u) * 4);
+  font-size: 13px;
+}
+
+.price-row {
+  display: flex;
+  gap: calc(var(--u) * 2);
+}
+
+.price-row label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--u);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.price-row input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: calc(var(--u) * 2) calc(var(--u) * 2);
+  border-radius: var(--radius);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.reset {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13.5px;
+}
+
+.reset:hover {
+  background: var(--paper-2);
+}
+
+/* ---------- results ---------- */
+
+.results-col {
+  min-width: 0;
+}
+
+.results-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: calc(var(--u) * 2);
+  margin-bottom: calc(var(--u) * 4);
+  /* The sort control is wider than the heading on a phone, so the row is
+     allowed to wrap instead of pushing the page sideways. */
+  flex-wrap: wrap;
+}
+
+.results-head h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 28px;
+}
+
+.mini {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mini select {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: calc(var(--u) * 2) calc(var(--u) * 2);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2);
+  margin-bottom: calc(var(--u) * 4);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: calc(var(--u) * 1) calc(var(--u) * 2);
+  font-size: 12.5px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.tag:hover {
+  background: var(--paper-2);
+}
+
+/* cards: dividers rather than floating boxes */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Keeps an unfilled last row from exposing the separator background. */
+.card-filler {
+  background: var(--paper);
+}
+
+/* .grid sets display:grid, which beats the browser's [hidden] rule. */
+.grid[hidden] {
+  display: none;
+}
+
+.card {
+  background: var(--paper);
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  min-height: 132px;
+  position: relative;
+}
+
+.card-media {
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+  transition: filter 140ms ease;
+}
+
+.card:hover .card-media img {
+  filter: saturate(1);
+}
+
+.card-media .none {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.card-body {
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2);
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* No overlay pseudo-element any more: the card itself is the click target, so
+   the whole tile opens the analysis rather than only the title text. */
+
+.card-price {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 2);
+  flex-wrap: wrap;
+}
+
+.card-price strong {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-price .free {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.card-meta {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--u) * 2);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card-cat {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.promo {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7683;
+  border: 1px solid var(--line);
+  padding: 0 calc(var(--u) * 2);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+/* ---------- good-price marker ---------- */
+
+/* Red is reserved for this one signal: it must not read as the orange accent
+   used for the selected category and the search button. */
+:root {
+  --deal: #c62828;
+  --deal-soft: #fdeaea;
+}
+
+/* The spine must sit above the photo, not behind it: an inset box-shadow is
+   painted under child backgrounds and would be invisible here. */
+.card.is-deal::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--u) * 1);
+  background: var(--deal);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-deal {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--deal);
+}
+
+.deal-text {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.deal-pct {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- listing detail sheet ---------- */
+
+/* The card is now a button rather than a link, so it needs the affordances a
+   link had: a pointer and a visible hover state. */
+.card[data-id] {
+  cursor: pointer;
+}
+
+.card[data-id]:hover {
+  background: #fff;
+}
+
+.card[data-id]:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+body.sheet-open {
+  overflow: hidden;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--u) * 4);
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 22, 28, 0.55);
+}
+
+.sheet-panel {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: min(86vh, 760px);
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 16) rgba(16, 22, 28, 0.22);
+}
+
+.sheet-close {
+  position: absolute;
+  top: calc(var(--u) * 2);
+  right: calc(var(--u) * 2);
+  width: calc(var(--u) * 8);
+  height: calc(var(--u) * 8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.sheet-close:hover {
+  background: var(--paper-2);
+}
+
+.sheet-body {
+  padding: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 4);
+}
+
+.sheet-head {
+  padding-right: calc(var(--u) * 10);
+}
+
+.sheet-flag {
+  display: inline-block;
+  margin-bottom: calc(var(--u) * 2);
+  padding: 0 calc(var(--u) * 2);
+  border-radius: var(--radius);
+  background: var(--deal);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: calc(var(--u) * 5);
+}
+
+.sheet-title {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sheet-price strong {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-meta {
+  margin-top: calc(var(--u) * 1);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.sheet-actions {
+  margin-top: calc(var(--u) * 4);
+}
+
+/* The one action in the panel, so it is the only filled button. */
+.sheet-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2);
+  height: var(--control);
+  background: var(--signal);
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.sheet-go:hover {
+  background: #b04716;
+}
+
+.sheet-verdict {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 3);
+  margin-top: calc(var(--u) * 4);
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+
+.verdict-label {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.verdict-note {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Verdict colour is the only place the scale is expressed, so it reads at a
+   glance: same red as the marker for a real bargain, muted for poor value. */
+.sheet-verdict[data-verdict="excelent"] {
+  border-left-color: var(--deal);
+}
+
+.sheet-verdict[data-verdict="excelent"] .verdict-label {
+  color: var(--deal);
+}
+
+.sheet-verdict[data-verdict="bun"] {
+  border-left-color: #2e7d32;
+}
+
+.sheet-verdict[data-verdict="bun"] .verdict-label {
+  color: #2e7d32;
+}
+
+.sheet-verdict[data-verdict="slab"] {
+  border-left-color: var(--ink);
+}
+
+.sheet-verdict[data-verdict="slab"] .verdict-label {
+  color: var(--ink);
+}
+
+/* ---------- recommended price line ---------- */
+
+/*
+  One horizontal line carrying three facts: the range the European markets
+  actually span, a tick where the recommended price sits, and a dot where this
+  listing's price sits. Position does the arguing, so the numbers only confirm it.
+
+  The dot is the only filled mark; the tick is a hairline. That way the eye finds
+  the listing first and reads the comparison from there.
+*/
+.gauge {
+  margin-top: calc(var(--u) * 3);
+  padding: calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.gauge-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+}
+
+.gauge-k {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gauge-v {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* The track is the range; its padding keeps the dot's full width inside the
+   box at 0% and 100%, so neither end is ever clipped. */
+.gauge-track {
+  position: relative;
+  height: calc(var(--u) * 4);
+  margin: calc(var(--u) * 4) calc(var(--u) * 1) calc(var(--u) * 3);
+}
+
+.gauge-range {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--line);
+}
+
+/* The recommended price: a thin vertical rule through the track. */
+.gauge-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--ink);
+}
+
+.gauge-tick::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: calc(var(--u) * 1);
+  height: calc(var(--u) * 1);
+  margin-left: calc(var(--u) * -0.5);
+  margin-bottom: calc(var(--u) * 1);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* This listing. Sized and coloured to be the first thing seen on the line. */
+.gauge-dot {
+  position: absolute;
+  top: 50%;
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3);
+  margin: calc(var(--u) * -1.5) 0 0 calc(var(--u) * -1.5);
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 calc(var(--u) * 1) var(--paper);
+}
+
+/* Under the recommended price the dot is the good colour; over it, the deal
+   red is wrong here — this is not a bargain marker — so it turns ink. */
+.gauge[data-side="under"] .gauge-dot {
+  background: #2e7d32;
+}
+
+.gauge[data-side="over"] .gauge-dot {
+  background: var(--ink);
+}
+
+.gauge-foot {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.gauge-good {
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.gauge-warn {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sheet-evidence {
+  display: grid;
+  margin-top: calc(var(--u) * 3);
+  border-top: 1px solid var(--line);
+}
+
+.ev {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: calc(var(--u) * 1) calc(var(--u) * 4);
+  padding: calc(var(--u) * 2) 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.ev-k {
+  font-size: 13px;
+}
+
+.ev-v {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ev-n {
+  grid-column: 1 / -1;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.sheet-reasons {
+  margin-top: calc(var(--u) * 3);
+  display: grid;
+  gap: calc(var(--u) * 1);
+}
+
+.sheet-reasons li {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  padding-left: calc(var(--u) * 4);
+  position: relative;
+}
+
+.sheet-reasons li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+.sheet-sources {
+  margin-top: calc(var(--u) * 3);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.sheet-loading {
+  margin-top: calc(var(--u) * 3);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------- empty / pager / foot ---------- */
+
+.empty {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: var(--radius);
+  padding: calc(var(--u) * 6);
+  max-width: 48ch;
+}
+
+.empty-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: calc(var(--u) * 2);
+}
+
+.empty p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 6);
+  align-items: center;
+}
+
+.pager button {
+  border: 1px solid var(--line);
+  background: #fff;
+  min-width: calc(var(--u) * 9);
+  padding: calc(var(--u) * 2);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pager button:hover:not(:disabled) {
+  background: var(--paper-2);
+}
+
+.pager button[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.foot {
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+  padding-block: calc(var(--u) * 6);
+}
+
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--u) * 6);
+  flex-wrap: wrap;
+}
+
+.foot p {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.fine {
+  font-size: 12px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1040px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: calc(var(--u) * 8);
+    padding-block: calc(var(--u) * 10) calc(var(--u) * 11);
+  }
+  .body {
+    grid-template-columns: 1fr;
+    gap: calc(var(--u) * 7);
+  }
+  .filters {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--u) * 4) calc(var(--u) * 6);
+  }
+  .cat-list,
+  .fac-list,
+  .band-list {
+    max-height: 170px;
+  }
+}
+
+@media (max-width: 620px) {
+  .wrap {
+    padding-inline: calc(var(--u) * 4);
+  }
+
+  /* The panel is full-width on a phone and sits at the bottom, where a thumb
+     reaches, instead of floating in the middle of the screen. */
+  .sheet {
+    padding: 0;
+    place-items: end stretch;
+  }
+
+  .sheet-panel {
+    width: 100%;
+    max-height: 88vh;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .sheet-body {
+    padding: calc(var(--u) * 5) calc(var(--u) * 4) calc(var(--u) * 4);
+  }
+
+  .sheet-title {
+    font-size: 17px;
+  }
+
+  .sheet-price strong {
+    font-size: 28px;
+  }
+  .search {
+    grid-template-columns: 1fr;
+  }
+  .seg {
+    flex: 1;
+  }
+  .seg span {
+    text-align: center;
+  }
+  .go {
+    width: 100%;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 38px;
+  }
+  .big {
+    font-size: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
